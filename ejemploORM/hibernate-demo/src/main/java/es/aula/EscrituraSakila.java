@@ -13,7 +13,7 @@ public class EscrituraSakila {
                 EntityTransaction tx = em.getTransaction();
                 try {
                     tx.begin();
-                    id = operar23(em);
+                    id = operar23 (em);
                     tx.commit();
                 } catch (RuntimeException e) {
                     if (tx.isActive()) {
