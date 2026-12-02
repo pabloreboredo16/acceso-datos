@@ -50,6 +50,8 @@ public class Pelicula {
 
     public Idioma getIdioma() { return idioma; }
 
+    public Integer getIdiomaId() { return idiomaId; }
+
     public void setTarifa(BigDecimal tarifa) {
         this.tarifa = tarifa;
     }

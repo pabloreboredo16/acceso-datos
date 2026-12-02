@@ -9,7 +9,7 @@ import jakarta.persistence.EntityTransaction;
 import jakarta.persistence.Persistence;
 import jakarta.persistence.Tuple;
 
-public class MainEntregaAula {
+public class MainEjerciciosApuntesHibernate {
 
     public static void main(String[] args) {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("aulaPU")) {
@@ -18,6 +18,12 @@ public class MainEntregaAula {
                 Session sesion = em.unwrap(Session.class);
 
                 // 1. VERIFICA EL PUNTO DE PARTIDA
+                // aulaPU es el nombre de la unidad de persistencia definida en persistence.xml 
+                // que agrupa la configuración de conexión, el proveedor Hibernate y las entidades mapeadas
+
+                // La base de datos sakila se define en la propiedad 
+                // jakarta.persistence.jdbc.url de persistence.xml
+
                 System.out.println("1. PUNTO DE PARTIDA");
                 Object base = em.createNativeQuery("SELECT DATABASE()").getSingleResult();
                 System.out.println("Base de datos: " + base);
@@ -81,6 +87,9 @@ public class MainEntregaAula {
                 }
 
                 // 4. AGRUPA Y PROYECTA
+                // La condición del contador va en HAVING porque filtra grupos 
+                // después del GROUP BY usando funciones de agregación
+
                 System.out.println("\n4. AGRUPA Y PROYECTA");
                 List<Tuple> resumen = sesion.createSelectionQuery("""
                         select i.nombre as idioma,
@@ -109,10 +118,10 @@ public class MainEntregaAula {
                 EntityTransaction tx = em.getTransaction();
                 try {
                     tx.begin();
-                    id = alta(em);
+                    // id = alta(em);
                     // id = setterConfirmado(em);
                     // id = pruebaRollback(em);
-                    // id = updateHql(em);
+                    id = updateHql(em);
 
                     tx.commit();
                     // em.flush();
@@ -177,10 +186,10 @@ public class MainEntregaAula {
                 set p.tarifa = :tarifa
                 where p.id = :id and p.titulo = :titulo
                 """)
-                .setParameter("tarifa", new BigDecimal("3.99"))
-                .setParameter("id", id)
-                .setParameter("titulo", "PRACTICA HQL 2DAM")
-                .executeUpdate();
+            .setParameter("tarifa", new BigDecimal("3.99"))
+            .setParameter("id", id)
+            .setParameter("titulo", "PRACTICA HQL 2DAM")
+            .executeUpdate();
         if (total != 1) {
             throw new IllegalStateException("Entidades afectadas: " + total);
         }
