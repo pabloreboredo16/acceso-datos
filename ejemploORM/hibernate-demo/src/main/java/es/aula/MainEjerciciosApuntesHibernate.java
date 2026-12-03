@@ -10,7 +10,6 @@ import jakarta.persistence.Persistence;
 import jakarta.persistence.Tuple;
 
 public class MainEjerciciosApuntesHibernate {
-
     public static void main(String[] args) {
         try (EntityManagerFactory emf = Persistence.createEntityManagerFactory("aulaPU")) {
 
@@ -118,10 +117,10 @@ public class MainEjerciciosApuntesHibernate {
                 EntityTransaction tx = em.getTransaction();
                 try {
                     tx.begin();
-                    // id = alta(em);
+                    id = alta(em);
                     // id = setterConfirmado(em);
                     // id = pruebaRollback(em);
-                    id = updateHql(em);
+                    // id = updateHql(em);
 
                     tx.commit();
                     // em.flush();

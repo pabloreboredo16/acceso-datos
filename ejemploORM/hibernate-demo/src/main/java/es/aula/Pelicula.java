@@ -10,6 +10,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 
 @Entity
 @Table(name = "film")
@@ -33,6 +37,12 @@ public class Pelicula {
     @JoinColumn(name = "language_id", insertable = false, updatable = false)
     private Idioma idioma;
 
+    @ManyToMany
+    @JoinTable(name = "film_category",
+        joinColumns = @JoinColumn(name = "film_id"),
+        inverseJoinColumns = @JoinColumn(name = "category_id"))
+    private Set<Categoria> categorias = new LinkedHashSet<>();
+
     protected Pelicula() {
     }
 
@@ -52,7 +62,7 @@ public class Pelicula {
 
     public Integer getIdiomaId() { return idiomaId; }
 
-    public void setTarifa(BigDecimal tarifa) {
-        this.tarifa = tarifa;
-    }
+    public Set<Categoria> getCategorias() { return categorias; }
+
+    public void setTarifa(BigDecimal tarifa) { this.tarifa = tarifa; }
 }
